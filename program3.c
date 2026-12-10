@@ -1,79 +1,56 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define MAX 20
+#define MAX 5
 
-int stack[MAX];
-int top = -1;
+int queue[MAX];
+int front = -1, rear = -1;
 
-void push()
-{
-    int item;
-    if (top == MAX - 1)
-    {
-        printf("\nStack Overflow! Cannot push more elements.\n");
-    }
-    else
-    {
-        printf("Enter the element to be inserted: ");
-        scanf("%d", &item);
-        top++;
-        stack[top] = item;
-        printf("%d pushed onto stack.\n", item);
+void addJob() {
+    int job;
+    if(rear == MAX - 1) {
+        printf("Queue Overflow\n");
+    } else {
+        printf("Enter Print Job ID: ");
+        scanf("%d", &job);
+        if(front == -1)
+            front = 0;
+        queue[++rear] = job;
+        printf("Print job added successfully.\n");
     }
 }
 
-void pop()
-{
-    if (top == -1)
-    {
-        printf("\nStack Underflow! Stack is empty.\n");
-    }
-    else
-    {
-        printf("\nThe popped element is: %d\n", stack[top]);
-        top--;
+void processJob() {
+    if(front == -1 || front > rear) {
+        printf("Queue Underflow\n");
+    } else {
+        printf("Processed Print Job: %d\n", queue[front]);
+        front++;
+        if(front > rear)
+            front = rear = -1;
     }
 }
 
-void display()
-{
-    int i;
-    if (top == -1)
-    {
-        printf("\nStack is Empty.\n");
-    }
+void countJobs() {
+    if(front == -1)
+        printf("Number of waiting jobs: 0\n");
     else
-    {
-        printf("\nThe stack elements are:\n");
-        for (i = top; i >= 0; i--)
-        {
-            printf("%d\n", stack[i]);
-        }
-    }
+        printf("Number of waiting jobs: %d\n", rear - front + 1);
 }
 
-int main()
-{
+int main() {
     int choice;
-
-    while (1)
-    {
-        printf("\n-------- STACK OPERATIONS --------\n");
-        printf("1. Push\n");
-        printf("2. Pop\n");
-        printf("3. Display\n");
-        printf("4. Exit\n");
-        printf("Enter your choice: ");
+    do {
+        printf("\n===== PRINTER QUEUE MENU =====\n");
+        printf("1. Add Print Job\n2. Process Print Job\n3. Number of Waiting Jobs\n4. Exit\n");
+        printf("Enter choice: ");
         scanf("%d", &choice);
-
-        switch (choice)
-        {
-            case 1: push(); break;
-            case 2: pop(); break;
-            case 3: display(); break;
-            case 4: exit(0);
-            default: printf("\nInvalid choice!\n");
+        switch(choice) {
+            case 1: addJob(); break;
+            case 2: processJob(); break;
+            case 3: countJobs(); break;
+            case 4: printf("Exiting...\n"); break;
+            default: printf("Invalid choice\n");
         }
-    }
+    } while(choice != 4);
     return 0;
 }
